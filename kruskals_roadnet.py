@@ -10,17 +10,14 @@ class Graph:
     def addEdge(self, u, v, w):
         self.graph.append([u, v, w])
 
-    # A utility function to find set of an element i
-    # (truly uses path compression technique)
+    # A utility function to find set of an element i (truly uses path compression technique)
     def find(self, parent, i):
         if parent[i] != i:
-            # Reassignment of node's parent to root node as
-            # path compression requires
+            # Reassignment of node's parent to root node as path compression requires
             parent[i] = self.find(parent, parent[i])
         return parent[i]
 
-    # A function that does union of two sets of x and y
-    # (uses union by rank)
+    # A function that does union of two sets of x and y (uses union by rank)
     def union(self, parent, rank, x, y):
         # Attach smaller rank tree under root of high rank tree (Union by Rank)
         if rank[x] < rank[y]:
